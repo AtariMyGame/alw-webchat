@@ -7,9 +7,9 @@ const dns = require("dns").promises;
 
 const CONFIG = {
   server: "halcyon.dal.net",
-  nick: "aLwSc",
+  nick: "infobot",
   username: "info",
-  realName: "aLwsc WebChat IRC Bot",
+  realName: "infobot WebChat IRC Bot",
   channels: ["#alowaini"],
 
   // password: "NickServPass",
