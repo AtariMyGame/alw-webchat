@@ -1274,7 +1274,7 @@ function stripIrcFormatting(s) {
 
 // ============================================================
 // NICKSERV INFO
-// OWNER ONLY
+// PUBLIC
 // ============================================================
 
 function cmdNickServInfo(target, nick) {
@@ -1381,7 +1381,7 @@ function cmdNickServInfo(target, nick) {
 
 // ============================================================
 // CHANSERV INFO
-// OWNER ONLY
+// PUBLIC
 // ============================================================
 
 function cmdChanServInfo(target, channel) {
@@ -1981,14 +1981,8 @@ function handleCommand(from, to, text) {
   }
 
 
+  // PUBLIC: NickServ INFO
   if (cmd === ".ns") {
-    if (!isOwner(from)) {
-      return say(
-        target,
-        "Perintah ini khusus owner."
-      );
-    }
-
     return cmdNickServInfo(
       target,
       args[0]
@@ -1996,14 +1990,8 @@ function handleCommand(from, to, text) {
   }
 
 
+  // PUBLIC: ChanServ INFO
   if (cmd === ".cs") {
-    if (!isOwner(from)) {
-      return say(
-        target,
-        "Perintah ini khusus owner."
-      );
-    }
-
     return cmdChanServInfo(
       target,
       args[0]
@@ -2045,7 +2033,7 @@ function handleCommand(from, to, text) {
   if (cmd === ".help") {
     return say(
       target,
-      "Public: .dns | .port | .dwhois | .i | .whois | .ip | .channels | .help | Owner: .join | .part | .rejoin | .ns | .cs | .nsraw"
+      "Public: .dns | .port | .dwhois | .i | .whois | .ip | .channels | .ns | .cs | .help | Owner: .join | .part | .rejoin | .nsraw"
     );
   }
 }
